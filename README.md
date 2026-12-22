@@ -253,11 +253,14 @@ ZeroClash is designed for a single free **Render Web Service** plus a free **Mon
 
 ### 2. Web service — Blueprint or manual
 
-**Blueprint:** push this repository to GitHub, then in Render choose **New → Blueprint** and point it at the repo. [`render.yaml`](render.yaml) defines one free Node web service:
+**Blueprint:** push this repository to GitHub (it is already committed on the `main` branch), then in Render choose **New → Blueprint** and point it at the repo. [`render.yaml`](render.yaml) defines one free Node web service:
 
 - Build command: `npm ci && npm run build`
 - Start command: `npm start`
 - Health check: `/health`
+- `JWT_SECRET` is generated automatically by Render (`generateValue: true`).
+
+Render prompts you for the `sync: false` values during Blueprint creation: `MONGODB_URI`, `PUBLIC_APP_URL`, `CORS_ORIGINS`, and the optional SMTP / `CRON_SECRET` keys (leave optional ones blank if unused). If you do not know the final URL yet, fill in `https://<service-name>.onrender.com` after the first deploy in **Environment** and redeploy — the app works without it, only email links depend on it.
 
 **Manual:** create a Web Service with the same build/start commands and health check path, runtime Node, Node version `22`.
 
@@ -267,7 +270,7 @@ Set these environment variables in the Render dashboard:
 | --- | --- |
 | `NODE_ENV` | `production` |
 | `MONGODB_URI` | Your Atlas SRV string (with a database name) |
-| `JWT_SECRET` | A long random string, e.g. `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `JWT_SECRET` | A long random string (generated automatically by the Blueprint; otherwise `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`) |
 | `PUBLIC_APP_URL` | `https://<your-service>.onrender.com` |
 | `CORS_ORIGINS` | `https://<your-service>.onrender.com` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Your SMTP provider (optional; without them emails are logged) |
