@@ -1,0 +1,16 @@
+process.env.NODE_ENV = 'test';
+process.env.PORT = '4999';
+process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/zeroclash-test-placeholder';
+process.env.JWT_SECRET = 'test-secret-0123456789abcdefghijklmnopqrstuvwxyz';
+process.env.JWT_EXPIRES_IN_DAYS = '7';
+process.env.BCRYPT_ROUNDS = '4';
+process.env.COOKIE_NAME = 'zc_session';
+process.env.COOKIE_SECURE = 'false';
+process.env.CORS_ORIGINS = 'http://localhost:5173';
+process.env.PUBLIC_APP_URL = 'http://localhost:5173';
+process.env.SMTP_HOST = '';
+process.env.EMAIL_FROM = 'ZeroClash <test@zeroclash.local>';
+process.env.REMINDER_HOURS = '24';
+process.env.REMINDER_CRON = '*/5 * * * *';
+process.env.CRON_SECRET = 'test-cron-secret-0123456789';
+process.env.LOG_LEVEL = 'silent';

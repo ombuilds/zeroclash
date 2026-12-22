@@ -1,0 +1,47 @@
+# ZeroClash — single free Render Web Service.
+#
+# One Node process serves the API and the built React SPA from web/dist.
+# No Render Cron Job is defined on purpose: reminders run inside the web
+# service via node-cron, and an optional external scheduler can call
+# POST /api/v1/internal/jobs/lifecycle with the x-cron-secret header.
+#
+# In the Render dashboard, set the secret values marked `sync: false` below.
+services:
+  - type: web
+    name: zeroclash
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT automatically; env.ts falls back to 4000 locally.
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: CRON_SECRET
+        sync: false

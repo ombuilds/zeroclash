@@ -1,0 +1,27 @@
+{
+  "name": "zeroclash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Appointment booking without double-bookings.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db": "node scripts/local-mongo.mjs",
+    "dev": "node scripts/local-mongo.mjs --ensure && concurrently -n api,web -c green,cyan \"npm run dev --workspace server\" \"npm run dev --workspace web\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace server && npm run build --workspace web",
+    "start": "node scripts/local-mongo.mjs --ensure && npm run start --workspace server",
+    "test": "npm run test --workspace server",
+    "seed": "node scripts/local-mongo.mjs --ensure && npm run seed --workspace server",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
