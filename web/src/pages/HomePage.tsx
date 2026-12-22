@@ -130,7 +130,7 @@ export function HomePage() {
               <div className="board-head">
                 <div>
                   <p className="board-kicker">Week of 12 January</p>
-                  <p className="board-title">Maya’s ledger</p>
+                  <p className="board-title">Meera’s ledger</p>
                 </div>
                 <span className="board-chip">
                   <i className="board-chip-dot" /> Open
@@ -167,9 +167,9 @@ export function HomePage() {
               <p className="hero-slip-time">10:00 – 10:30 am</p>
               <p className="hero-slip-date">Monday, 12 January · Asia/Kolkata</p>
               <div className="hero-slip-party">
-                <span className="hero-slip-avatar">MC</span>
+                <span className="hero-slip-avatar">MI</span>
                 <div>
-                  <p className="hero-slip-name">Dr. Maya Chen</p>
+                  <p className="hero-slip-name">Dr. Meera Iyer</p>
                   <p className="hero-slip-role">Cardiologist · 30 min</p>
                 </div>
               </div>

@@ -113,11 +113,11 @@ All seeded accounts use the password **`Password123!`**. The sign-in page has on
 | Role | Email | Notes |
 | --- | --- | --- |
 | Customer | `customer@zeroclash.dev` | Riya Sharma — has upcoming, completed, and cancellable bookings |
-| Provider | `maya@zeroclash.dev` | Dr. Maya Chen, Cardiologist — Asia/Kolkata, 30 min + 5 min buffer, has a locked grid |
-| Provider | `arjun@zeroclash.dev` | Arjun Rao, Strategy consultant — Europe/London, 45 min + 15 min buffer |
-| Provider | `elena@zeroclash.dev` | Elena García, Dermatologist — America/New_York, 30 min + 0 min buffer, empty calendar (grid unlocked) |
+| Provider | `meera@zeroclash.dev` | Dr. Meera Iyer, Cardiologist — Asia/Kolkata (IST), 30 min + 5 min buffer, has a locked grid |
+| Provider | `arjun@zeroclash.dev` | Arjun Rao, Strategy consultant — Asia/Kolkata (IST), 45 min + 15 min buffer |
+| Provider | `ananya@zeroclash.dev` | Dr. Ananya Nair, Dermatologist — Asia/Kolkata (IST), 30 min + 0 min buffer, empty calendar (grid unlocked) |
 
-`npm run seed -- --reset` clears the demo collections and recreates them.
+All demo providers are India-based and use Indian Standard Time (`Asia/Kolkata`), with Monday–Friday availability. `npm run seed -- --reset` clears the demo collections and recreates them (use `--reset` after upgrading from an older seed that used different provider accounts).
 
 ---
 

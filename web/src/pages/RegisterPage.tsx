@@ -132,7 +132,7 @@ export function RegisterPage() {
                   name="name"
                   type="text"
                   autoComplete="name"
-                  placeholder={role === 'provider' ? 'Dr. Maya Chen' : 'Riya Sharma'}
+                  placeholder={role === 'provider' ? 'Dr. Meera Iyer' : 'Riya Sharma'}
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   aria-invalid={Boolean(fieldErrors.name)}

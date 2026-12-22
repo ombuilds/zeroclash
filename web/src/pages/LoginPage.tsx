@@ -9,7 +9,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const DEMO_ACCOUNTS = [
   { label: 'Customer demo', email: 'customer@zeroclash.dev', name: 'Riya Sharma' },
-  { label: 'Provider demo', email: 'maya@zeroclash.dev', name: 'Dr. Maya Chen' },
+  { label: 'Provider demo', email: 'meera@zeroclash.dev', name: 'Dr. Meera Iyer' },
 ];
 
 const DEMO_PASSWORD = 'Password123!';

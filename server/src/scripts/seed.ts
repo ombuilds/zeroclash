@@ -28,8 +28,8 @@ const weekdaySplit = (days: number[], morning: [number, number], afternoon: [num
 
 const providerSeeds: ProviderSeed[] = [
   {
-    name: 'Dr. Maya Chen',
-    email: 'maya@zeroclash.dev',
+    name: 'Dr. Meera Iyer',
+    email: 'meera@zeroclash.dev',
     specialty: 'Cardiologist',
     bio: 'I help people understand their heart health without the rush. Expect a careful listen, clear explanations, and a plan you can actually follow.',
     timezone: 'Asia/Kolkata',
@@ -43,7 +43,7 @@ const providerSeeds: ProviderSeed[] = [
     email: 'arjun@zeroclash.dev',
     specialty: 'Strategy consultant',
     bio: 'I work with founders and product teams on positioning, pricing, and the next hard decision. Bring a real problem; leave with a sharper plan.',
-    timezone: 'Europe/London',
+    timezone: 'Asia/Kolkata',
     slotDurationMinutes: 45,
     bufferMinutes: 15,
     minNoticeMinutes: 120,
@@ -53,11 +53,11 @@ const providerSeeds: ProviderSeed[] = [
     ],
   },
   {
-    name: 'Elena García',
-    email: 'elena@zeroclash.dev',
+    name: 'Dr. Ananya Nair',
+    email: 'ananya@zeroclash.dev',
     specialty: 'Dermatologist',
     bio: 'Evidence-based care for skin that works in real life. I see adults and teens for acne, eczema, and long-term skin health.',
-    timezone: 'America/New_York',
+    timezone: 'Asia/Kolkata',
     slotDurationMinutes: 30,
     bufferMinutes: 0,
     minNoticeMinutes: 240,
@@ -167,18 +167,18 @@ async function main(): Promise<void> {
       });
     }
 
-    const mayaProfile = providerProfiles[0]?.profile;
-    if (mayaProfile) {
+    const leadProfile = providerProfiles[0]?.profile;
+    if (leadProfile) {
       const pastStart = new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000);
       pastStart.setUTCHours(10, 0, 0, 0);
-      const pastEnd = new Date(pastStart.getTime() + mayaProfile.slotDurationMinutes * 60_000);
+      const pastEnd = new Date(pastStart.getTime() + leadProfile.slotDurationMinutes * 60_000);
       await Booking.create({
         customerId: customer._id,
-        providerId: mayaProfile._id,
+        providerId: leadProfile._id,
         startsAt: pastStart,
         endsAt: pastEnd,
         status: 'completed',
-        providerTimezone: mayaProfile.timezone,
+        providerTimezone: leadProfile.timezone,
         completedAt: pastEnd,
       });
     }

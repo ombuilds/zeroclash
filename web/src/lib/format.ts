@@ -306,7 +306,7 @@ export function formatDateOnly(iso: string, timezone: string): string {
   return formatMoment(iso, timezone).dateLong;
 }
 
-/** "Maya Chen" → "MC"; "Dr. Maya Chen" → "MC"; "Riya" → "R". */
+/** "Meera Iyer" → "MI"; "Dr. Meera Iyer" → "MI"; "Riya" → "R". */
 export function initials(name: string): string {
   const titles = new Set(['dr', 'dr.', 'mr', 'mr.', 'ms', 'ms.', 'mrs', 'mrs.', 'prof', 'prof.']);
   const words = name
