@@ -255,7 +255,7 @@ ZeroClash is designed for a single free **Render Web Service** plus a free **Mon
 
 **Blueprint:** push this repository to GitHub (it is already committed on the `main` branch), then in Render choose **New → Blueprint** and point it at the repo. [`render.yaml`](render.yaml) defines one free Node web service:
 
-- Build command: `npm ci && npm run build`
+- Build command: `npm ci --include=dev && npm run build` (the `--include=dev` is required because `NODE_ENV=production` makes npm skip build-time dev dependencies such as TypeScript and Vite)
 - Start command: `npm start`
 - Health check: `/health`
 - `JWT_SECRET` is generated automatically by Render (`generateValue: true`).
